@@ -1,0 +1,57 @@
+# Env / secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+*.whl
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Data (we keep the dirs, ignore the contents)
+data/collections.db
+data/collections.db-journal
+data/transcripts/*.jsonl
+data/scores/*.csv
+data/prompts/*.json
+logs/
+
+# Generated reports
+EVOLUTION_REPORT.md
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Build artifacts
+*.pyo
+*.pyd
+.coverage
+htmlcov/
