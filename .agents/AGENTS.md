@@ -10,15 +10,15 @@ Read this file before writing or modifying any code in this repo. Re-read the se
 
 These are graded constraints from the assignment. Breaking any of them invalidates the submission.
 
-| Constraint | Rule | Where it lives |
-|---|---|---|
-| Total context per agent | ≤ 2000 tokens (system prompt + handoff context) | `agents/base.py` token guard |
-| Handoff context | ≤ 500 tokens, enforced in code, never silently truncated | `context/compressor.py` |
-| LLM spend | ≤ $20 across the entire learning loop. We use Cloudflare Workers AI free tier so real spend is ~$0, but every call is logged. | `cf_calls` table |
-| Compliance | All 8 rules pass on every adopted prompt | `compliance/checker.py` |
-| Audit trail | Every prompt version persisted with eval data | `prompt_versions` table |
-| Rollback | Any prior prompt version restorable in one call | `POST /prompts/rollback` |
-| Reproducibility | `python scripts/run_learning_loop.py --seed 42` reproduces reported scores within tolerance | `scripts/run_learning_loop.py` |
+| Constraint              | Rule                                                                                                                          | Where it lives                 |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Total context per agent | ≤ 2000 tokens (system prompt + handoff context)                                                                               | `agents/base.py` token guard   |
+| Handoff context         | ≤ 500 tokens, enforced in code, never silently truncated                                                                      | `context/compressor.py`        |
+| LLM spend               | ≤ $20 across the entire learning loop. We use Cloudflare Workers AI free tier so real spend is ~$0, but every call is logged. | `cf_calls` table               |
+| Compliance              | All 8 rules pass on every adopted prompt                                                                                      | `compliance/checker.py`        |
+| Audit trail             | Every prompt version persisted with eval data                                                                                 | `prompt_versions` table        |
+| Rollback                | Any prior prompt version restorable in one call                                                                               | `POST /prompts/rollback`       |
+| Reproducibility         | `python scripts/run_learning_loop.py --seed 42` reproduces reported scores within tolerance                                   | `scripts/run_learning_loop.py` |
 
 **Do not weaken any of these to make a feature easier. If a constraint blocks you, surface the problem; do not relax the constraint silently.**
 
@@ -53,6 +53,7 @@ Pull on demand (does not count toward 500-token cap):
 ```
 
 Why this shape:
+
 - **Raw transcript on disk** = no information loss.
 - **Typed events with source spans** = no hallucination on critical fields. Every event row stores the `msg_id` it was extracted from.
 - **HandoffPacket is a derived view, not the source of truth.** It is recomputed from `events` at handoff time.
@@ -71,14 +72,14 @@ We have no OpenAI / Anthropic budget. All LLM calls go through CF Workers AI's O
 https://api.cloudflare.com/client/v4/accounts/{ACCOUNT_ID}/ai/v1/chat/completions
 ```
 
-| Role | Model alias | CF model |
-|---|---|---|
-| Chat agents (Assessment, Final Notice) | `agent` | `@cf/meta/llama-3.3-70b-instruct-fp8` |
-| Voice agent (Resolution) | `voice` | `@cf/meta/llama-3.1-8b-instruct` (lower TTFT for live calls) |
-| Borrower simulator | `simulator` | `@cf/meta/llama-3.1-8b-instruct` |
-| Evaluator / judge | `evaluator` | `@cf/mistral/mistral-small-3.1-24b-instruct-fp8` |
-| Meta-evaluator | `meta` | `@cf/qwen/qwq-32b` (reasoning, used sparingly) |
-| Prompt generation | `promptgen` | `@cf/mistral/mistral-small-3.1-24b-instruct-fp8` |
+| Role                                   | Model alias | CF model                                                     |
+| -------------------------------------- | ----------- | ------------------------------------------------------------ |
+| Chat agents (Assessment, Final Notice) | `agent`     | `@cf/meta/llama-3.3-70b-instruct-fp8`                        |
+| Voice agent (Resolution)               | `voice`     | `@cf/meta/llama-3.1-8b-instruct` (lower TTFT for live calls) |
+| Borrower simulator                     | `simulator` | `@cf/meta/llama-3.1-8b-instruct`                             |
+| Evaluator / judge                      | `evaluator` | `@cf/mistral/mistral-small-3.1-24b-instruct-fp8`             |
+| Meta-evaluator                         | `meta`      | `@cf/qwen/qwq-32b` (reasoning, used sparingly)               |
+| Prompt generation                      | `promptgen` | `@cf/mistral/mistral-small-3.1-24b-instruct-fp8`             |
 
 **OpenRouter free models are a fallback for the simulator only.** Never use them for production agents (rate-limited, inconsistent).
 
@@ -115,7 +116,7 @@ Vapi `custom-llm` provider points **directly** at CF's OpenAI-compatible endpoin
   - Token budget enforcement (synthetic 5K-token transcript → packet ≤ 500 tok)
   - Drop policy correctness (which fields go first)
   - Critical-field protection (identity, debt, hardship, refusal never dropped)
-- **`tests/test_compliance.py`** must include adversarial conversations that *should* trigger each of the 8 rules. If a rule fires zero times in this test, it's broken or untestable.
+- **`tests/test_compliance.py`** must include adversarial conversations that _should_ trigger each of the 8 rules. If a rule fires zero times in this test, it's broken or untestable.
 - **`tests/test_lookup.py`** for the `lookup_prior` tool.
 
 We do not chase 100% coverage. We test the things that, if wrong, silently corrupt the science.
@@ -191,13 +192,13 @@ If a compliance rule fires zero times across the entire eval history, the meta-e
 
 ## 11. Build phase status
 
-| Phase | Status |
-|---|---|
-| 1. Foundation (CF client, schema, HandoffPacket, Temporal skeleton) | **done** |
-| 2. Chat agents + handoff layer (chat-only e2e) | **done** |
-| 3. Voice (Vapi) + frontend | **done** |
-| 4. Learning loop (sim + eval + stats + compliance + adoption) | **done** |
-| 5. DGM + reports + Docker + writeup | in progress |
+| Phase                                                               | Status      |
+| ------------------------------------------------------------------- | ----------- |
+| 1. Foundation (CF client, schema, HandoffPacket, Temporal skeleton) | **done**    |
+| 2. Chat agents + handoff layer (chat-only e2e)                      | **done**    |
+| 3. Voice (Vapi) + frontend                                          | **done**    |
+| 4. Learning loop (sim + eval + stats + compliance + adoption)       | **done**    |
+| 5. DGM + reports + Docker + writeup                                 | in progress |
 
 Update this table as phases complete. Do not skip ahead.
 

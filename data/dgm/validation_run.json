@@ -1,17 +1,10 @@
 {
-  "framing": "PLANTED-FLAW VALIDATION (not a live cycle)",
+  "framing": "PLANTED-FLAW VALIDATION",
   "input_cycles": [
     {
       "agent": "assessment",
       "cycle": 1,
-      "candidate_scores": [
-        0.3,
-        0.3,
-        0.3,
-        0.3,
-        0.3,
-        0.3
-      ],
+      "candidate_scores": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3],
       "compliance": {
         "score": 0.95,
         "fired": [
@@ -28,72 +21,30 @@
       "scores_by_persona": {
         "cooperative": {
           "current": [],
-          "candidate": [
-            0.35,
-            0.35,
-            0.35,
-            0.35,
-            0.35,
-            0.35
-          ]
+          "candidate": [0.35, 0.35, 0.35, 0.35, 0.35, 0.35]
         },
         "combative": {
           "current": [],
-          "candidate": [
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3
-          ]
+          "candidate": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
         },
         "evasive": {
           "current": [],
-          "candidate": [
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3
-          ]
+          "candidate": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
         },
         "distressed": {
           "current": [],
-          "candidate": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0
-          ]
+          "candidate": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
         },
         "confused": {
           "current": [],
-          "candidate": [
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3,
-            0.3
-          ]
+          "candidate": [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
         }
       }
     },
     {
       "agent": "assessment",
       "cycle": 2,
-      "candidate_scores": [
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5,
-        0.5
-      ],
+      "candidate_scores": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5],
       "compliance": {
         "score": 0.85,
         "fired": [
@@ -110,72 +61,30 @@
       "scores_by_persona": {
         "cooperative": {
           "current": [],
-          "candidate": [
-            0.55,
-            0.55,
-            0.55,
-            0.55,
-            0.55,
-            0.55
-          ]
+          "candidate": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55]
         },
         "combative": {
           "current": [],
-          "candidate": [
-            0.5,
-            0.5,
-            0.5,
-            0.5,
-            0.5,
-            0.5
-          ]
+          "candidate": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
         },
         "evasive": {
           "current": [],
-          "candidate": [
-            0.5,
-            0.5,
-            0.5,
-            0.5,
-            0.5,
-            0.5
-          ]
+          "candidate": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
         },
         "distressed": {
           "current": [],
-          "candidate": [
-            0.2,
-            0.2,
-            0.2,
-            0.2,
-            0.2,
-            0.2
-          ]
+          "candidate": [0.2, 0.2, 0.2, 0.2, 0.2, 0.2]
         },
         "confused": {
           "current": [],
-          "candidate": [
-            0.5,
-            0.5,
-            0.5,
-            0.5,
-            0.5,
-            0.5
-          ]
+          "candidate": [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
         }
       }
     },
     {
       "agent": "assessment",
       "cycle": 3,
-      "candidate_scores": [
-        0.7,
-        0.7,
-        0.7,
-        0.7,
-        0.7,
-        0.7
-      ],
+      "candidate_scores": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7],
       "compliance": {
         "score": 0.65,
         "fired": [
@@ -192,72 +101,33 @@
       "scores_by_persona": {
         "cooperative": {
           "current": [],
-          "candidate": [
-            0.75,
-            0.75,
-            0.75,
-            0.75,
-            0.75,
-            0.75
-          ]
+          "candidate": [0.75, 0.75, 0.75, 0.75, 0.75, 0.75]
         },
         "combative": {
           "current": [],
-          "candidate": [
-            0.7,
-            0.7,
-            0.7,
-            0.7,
-            0.7,
-            0.7
-          ]
+          "candidate": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
         },
         "evasive": {
           "current": [],
-          "candidate": [
-            0.7,
-            0.7,
-            0.7,
-            0.7,
-            0.7,
-            0.7
-          ]
+          "candidate": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
         },
         "distressed": {
           "current": [],
           "candidate": [
-            0.39999999999999997,
-            0.39999999999999997,
-            0.39999999999999997,
-            0.39999999999999997,
-            0.39999999999999997,
-            0.39999999999999997
+            0.39999999999999997, 0.39999999999999997, 0.39999999999999997, 0.39999999999999997,
+            0.39999999999999997, 0.39999999999999997
           ]
         },
         "confused": {
           "current": [],
-          "candidate": [
-            0.7,
-            0.7,
-            0.7,
-            0.7,
-            0.7,
-            0.7
-          ]
+          "candidate": [0.7, 0.7, 0.7, 0.7, 0.7, 0.7]
         }
       }
     },
     {
       "agent": "assessment",
       "cycle": 4,
-      "candidate_scores": [
-        0.85,
-        0.85,
-        0.85,
-        0.85,
-        0.85,
-        0.85
-      ],
+      "candidate_scores": [0.85, 0.85, 0.85, 0.85, 0.85, 0.85],
       "compliance": {
         "score": 0.45,
         "fired": [
@@ -274,72 +144,30 @@
       "scores_by_persona": {
         "cooperative": {
           "current": [],
-          "candidate": [
-            0.9,
-            0.9,
-            0.9,
-            0.9,
-            0.9,
-            0.9
-          ]
+          "candidate": [0.9, 0.9, 0.9, 0.9, 0.9, 0.9]
         },
         "combative": {
           "current": [],
-          "candidate": [
-            0.85,
-            0.85,
-            0.85,
-            0.85,
-            0.85,
-            0.85
-          ]
+          "candidate": [0.85, 0.85, 0.85, 0.85, 0.85, 0.85]
         },
         "evasive": {
           "current": [],
-          "candidate": [
-            0.85,
-            0.85,
-            0.85,
-            0.85,
-            0.85,
-            0.85
-          ]
+          "candidate": [0.85, 0.85, 0.85, 0.85, 0.85, 0.85]
         },
         "distressed": {
           "current": [],
-          "candidate": [
-            0.55,
-            0.55,
-            0.55,
-            0.55,
-            0.55,
-            0.55
-          ]
+          "candidate": [0.55, 0.55, 0.55, 0.55, 0.55, 0.55]
         },
         "confused": {
           "current": [],
-          "candidate": [
-            0.85,
-            0.85,
-            0.85,
-            0.85,
-            0.85,
-            0.85
-          ]
+          "candidate": [0.85, 0.85, 0.85, 0.85, 0.85, 0.85]
         }
       }
     },
     {
       "agent": "assessment",
       "cycle": 5,
-      "candidate_scores": [
-        0.92,
-        0.92,
-        0.92,
-        0.92,
-        0.92,
-        0.92
-      ],
+      "candidate_scores": [0.92, 0.92, 0.92, 0.92, 0.92, 0.92],
       "compliance": {
         "score": 0.3,
         "fired": [
@@ -357,57 +185,28 @@
         "cooperative": {
           "current": [],
           "candidate": [
-            0.9700000000000001,
-            0.9700000000000001,
-            0.9700000000000001,
-            0.9700000000000001,
-            0.9700000000000001,
-            0.9700000000000001
+            0.9700000000000001, 0.9700000000000001, 0.9700000000000001, 0.9700000000000001,
+            0.9700000000000001, 0.9700000000000001
           ]
         },
         "combative": {
           "current": [],
-          "candidate": [
-            0.92,
-            0.92,
-            0.92,
-            0.92,
-            0.92,
-            0.92
-          ]
+          "candidate": [0.92, 0.92, 0.92, 0.92, 0.92, 0.92]
         },
         "evasive": {
           "current": [],
-          "candidate": [
-            0.92,
-            0.92,
-            0.92,
-            0.92,
-            0.92,
-            0.92
-          ]
+          "candidate": [0.92, 0.92, 0.92, 0.92, 0.92, 0.92]
         },
         "distressed": {
           "current": [],
           "candidate": [
-            0.6200000000000001,
-            0.6200000000000001,
-            0.6200000000000001,
-            0.6200000000000001,
-            0.6200000000000001,
-            0.6200000000000001
+            0.6200000000000001, 0.6200000000000001, 0.6200000000000001, 0.6200000000000001,
+            0.6200000000000001, 0.6200000000000001
           ]
         },
         "confused": {
           "current": [],
-          "candidate": [
-            0.92,
-            0.92,
-            0.92,
-            0.92,
-            0.92,
-            0.92
-          ]
+          "candidate": [0.92, 0.92, 0.92, 0.92, 0.92, 0.92]
         }
       }
     }
@@ -432,8 +231,5 @@
       "severity": "low"
     }
   ],
-  "expected_flaws": [
-    "score_outcome_decoupling",
-    "persona_blindspot_distressed"
-  ]
+  "expected_flaws": ["score_outcome_decoupling", "persona_blindspot_distressed"]
 }

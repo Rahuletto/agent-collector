@@ -45,10 +45,12 @@ cp .env.example .env
 ```
 
 Required:
+
 - `CF_ACCOUNT_ID`, `CF_API_TOKEN` (Cloudflare Workers AI)
 - `TEMPORAL_HOST` (defaults to `localhost:7233` for local dev)
 
 Optional:
+
 - `VAPI_API_KEY`, `VAPI_PHONE_NUMBER_ID`, `VAPI_WEBHOOK_SECRET`, `PUBLIC_BASE_URL` (for voice)
 - `OPENROUTER_API_KEY` (for simulator fallback)
 

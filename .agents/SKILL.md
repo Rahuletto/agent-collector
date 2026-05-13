@@ -14,29 +14,36 @@ If you have not already, read `.agents/AGENTS.md` and `.agents/knowledge.md` bef
 ## Workflow rules (in priority order)
 
 ### 1. Phase discipline
+
 The build is split into 5 phases (see `.agents/AGENTS.md` §11). **Do not skip ahead.** Each phase has an exit criterion. If the exit criterion is not provably met (test passes, endpoint returns expected response, Temporal UI shows expected state), the phase is not complete. Update the phase status table when a phase completes.
 
 ### 2. Investigate before acting
+
 - The user mentioned a file → read it before answering.
 - A constraint is unclear → re-read the relevant section of `AGENTS.md`.
 - A model name is unfamiliar → check `cf_client.MODELS`, do not invent.
 - A library API is uncertain → check the actual import path or test it before committing to it.
 
 ### 3. Tests for the load-bearing pieces, before the implementation
+
 Three modules are load-bearing for the science of the submission. Tests come first:
+
 - `learning/stats.py` — Welch's t-test, Cohen's d, bootstrap CI. Tests verify against `scipy.stats` ground truth.
 - `context/compressor.py` — token budget enforcement, drop policy, critical-field protection.
-- `compliance/checker.py` — adversarial conversations that *must* trigger each of the 8 rules.
+- `compliance/checker.py` — adversarial conversations that _must_ trigger each of the 8 rules.
 
 For everything else, write tests where bugs would silently corrupt outputs, not for coverage's sake.
 
 ### 4. Token budget is asserted at the call site
+
 Every place that builds a system prompt for an LLM call must call `assert_token_budget(prompt, max=2000)` before sending. Every place that builds a HandoffPacket must call `assert_handoff_budget(packet, max=500)`. **Never** rely on "it should be small enough." Assert it.
 
 ### 5. Every CF call is logged
+
 The `cf_client.call_cf_ai(...)` function writes a row to `cf_calls` on every successful call: `(model, purpose, latency_ms, ts)`. **All** LLM calls go through this function. If you find yourself reaching for `httpx` to talk to CF outside of `cf_client.py`, stop.
 
 ### 6. Verify before claiming done
+
 - "It compiles" is not done.
 - "Tests pass" is done for tested modules.
 - "Endpoint returns 200" + correct payload is done for routes.
@@ -132,6 +139,7 @@ These need the user's explicit OK.
 ## On the live interview
 
 The user will be asked to:
+
 - Open random files and explain the code line by line.
 - Defend statistical choices (why Welch, why d ≥ 0.2, why N=30, why bootstrap).
 - Modify the system live (e.g. "make Agent 2 ask for verbal confirmation before quoting an offer").

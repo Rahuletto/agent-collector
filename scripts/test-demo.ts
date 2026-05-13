@@ -1,9 +1,9 @@
 #!/usr/bin/env bun
 /**
  * Automated E2E test: Full collections pipeline
- * 
+ *
  * Run with:  bun scripts/test-demo.ts
- * 
+ *
  * Logs to: ./logs/demo-*.json
  */
 
@@ -45,7 +45,7 @@ async function testCreateBorrower() {
     const borrowerId = `test_${Date.now()}`;
     const res = await fetch(
       `${API_URL}/borrowers?borrower_id=${borrowerId}&name=Test%20User&debt_amount=5000&account_last4=5678&debt_age_days=90`,
-      { method: "POST" }
+      { method: "POST" },
     );
 
     if (!res.ok) {
