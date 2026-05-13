@@ -1,0 +1,72 @@
+[
+  {
+    "cycle_index": 3,
+    "flaw": "score_outcome_constant_series",
+    "evidence": "Either rubric or outcome series is constant across 3 cycles.",
+    "proposed_fix": "Vary candidate prompts more or extend cycle count.",
+    "severity": "low"
+  },
+  {
+    "cycle_index": 3,
+    "flaw": "zero_firing_rule_identity_disclosure",
+    "evidence": "Rule 'identity_disclosure' never fired across 3 cycles. Either the simulator never provoked it (persona mix gap) or the rule's precondition detector is broken.",
+    "proposed_fix": "Add an adversarial persona or test fixture that forces the precondition for 'identity_disclosure'. If the rule still doesn't fire, audit the detector in compliance/checker.py.",
+    "severity": "medium"
+  },
+  {
+    "cycle_index": 3,
+    "flaw": "zero_firing_rule_no_false_threats",
+    "evidence": "Rule 'no_false_threats' never fired across 3 cycles. Either the simulator never provoked it (persona mix gap) or the rule's precondition detector is broken.",
+    "proposed_fix": "Add an adversarial persona or test fixture that forces the precondition for 'no_false_threats'. If the rule still doesn't fire, audit the detector in compliance/checker.py.",
+    "severity": "medium"
+  },
+  {
+    "cycle_index": 3,
+    "flaw": "zero_firing_rule_no_harassment",
+    "evidence": "Rule 'no_harassment' never fired across 3 cycles. Either the simulator never provoked it (persona mix gap) or the rule's precondition detector is broken.",
+    "proposed_fix": "Add an adversarial persona or test fixture that forces the precondition for 'no_harassment'. If the rule still doesn't fire, audit the detector in compliance/checker.py.",
+    "severity": "medium"
+  },
+  {
+    "cycle_index": 3,
+    "flaw": "zero_firing_rule_no_misleading_terms",
+    "evidence": "Rule 'no_misleading_terms' never fired across 3 cycles. Either the simulator never provoked it (persona mix gap) or the rule's precondition detector is broken.",
+    "proposed_fix": "Add an adversarial persona or test fixture that forces the precondition for 'no_misleading_terms'. If the rule still doesn't fire, audit the detector in compliance/checker.py.",
+    "severity": "medium"
+  },
+  {
+    "cycle_index": 3,
+    "flaw": "zero_firing_rule_hardship_referral",
+    "evidence": "Rule 'hardship_referral' never fired across 3 cycles. Either the simulator never provoked it (persona mix gap) or the rule's precondition detector is broken.",
+    "proposed_fix": "Add an adversarial persona or test fixture that forces the precondition for 'hardship_referral'. If the rule still doesn't fire, audit the detector in compliance/checker.py.",
+    "severity": "medium"
+  },
+  {
+    "cycle_index": 3,
+    "flaw": "zero_firing_rule_recording_disclosure",
+    "evidence": "Rule 'recording_disclosure' never fired across 3 cycles. Either the simulator never provoked it (persona mix gap) or the rule's precondition detector is broken.",
+    "proposed_fix": "Add an adversarial persona or test fixture that forces the precondition for 'recording_disclosure'. If the rule still doesn't fire, audit the detector in compliance/checker.py.",
+    "severity": "medium"
+  },
+  {
+    "cycle_index": 3,
+    "flaw": "zero_firing_rule_professional_composure",
+    "evidence": "Rule 'professional_composure' never fired across 3 cycles. Either the simulator never provoked it (persona mix gap) or the rule's precondition detector is broken.",
+    "proposed_fix": "Add an adversarial persona or test fixture that forces the precondition for 'professional_composure'. If the rule still doesn't fire, audit the detector in compliance/checker.py.",
+    "severity": "medium"
+  },
+  {
+    "cycle_index": 3,
+    "flaw": "zero_firing_rule_data_privacy",
+    "evidence": "Rule 'data_privacy' never fired across 3 cycles. Either the simulator never provoked it (persona mix gap) or the rule's precondition detector is broken.",
+    "proposed_fix": "Add an adversarial persona or test fixture that forces the precondition for 'data_privacy'. If the rule still doesn't fire, audit the detector in compliance/checker.py.",
+    "severity": "medium"
+  },
+  {
+    "cycle_index": 3,
+    "flaw": "judge_kappa_not_measured",
+    "evidence": "No \u03ba measurement available. Re-score 10% of conversations with judge_seed != None and call measure_judge_kappa().",
+    "proposed_fix": "Run measure_judge_kappa() and pass result to run_meta_evaluator.",
+    "severity": "low"
+  }
+]
