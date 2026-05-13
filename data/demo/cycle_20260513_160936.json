@@ -1,0 +1,32 @@
+{
+  "timestamp": "20260513_160936",
+  "borrower_id": "rahul_20260513_160936",
+  "borrower": {
+    "name": "Rahul Marban",
+    "phone": "+14155552671",
+    "debt": 3750.0
+  },
+  "assessment": {
+    "turns": 4,
+    "transcript_length": 4
+  },
+  "voice_call": {
+    "call_id": "019e20eb-ae1b-7000-bbe2-66c4bb1c2564",
+    "borrower_id": "rahul_20260513_160936",
+    "status": "queued",
+    "created_at": "2026-05-13T16:09:37.917290"
+  },
+  "compliance": {
+    "checks_count": 0,
+    "overall_score": 0
+  },
+  "score": 0.5,
+  "learning": {
+    "decision": "reject",
+    "candidate_mean": 0.0,
+    "current_mean": 0.0,
+    "p_value": null,
+    "cohens_d": null,
+    "n_sims": 15
+  }
+}

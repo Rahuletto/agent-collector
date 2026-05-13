@@ -13,6 +13,7 @@ from __future__ import annotations
 from typing import Any
 
 import numpy as np
+from tqdm import tqdm
 
 from backend.learning.simulator import simulate_conversation
 from backend.learning.evaluator import score_conversation
@@ -82,7 +83,6 @@ def run_learning_cycle(
     # see the SAME persona at index i — pairs the comparison fairly.
     personas = [pick_persona(i, seed=persona_seed) for i in range(n_sims)]
 
-    # Run simulations with candidate prompt
     candidate_results = [
         simulate_conversation(
             agent_prompt=candidate_prompt,
@@ -92,11 +92,10 @@ def run_learning_cycle(
             borrower_facts=borrower_facts,
             handoff_context="",
         )
-        for i in range(n_sims)
+        for i in tqdm(range(n_sims), desc="Candidate sims", unit="sim")
     ]
     candidate_transcripts = [r.transcript for r in candidate_results]
 
-    # Run simulations with current prompt
     current_results = [
         simulate_conversation(
             agent_prompt=current_prompt,
@@ -106,37 +105,36 @@ def run_learning_cycle(
             borrower_facts=borrower_facts,
             handoff_context="",
         )
-        for i in range(n_sims)
+        for i in tqdm(range(n_sims), desc="Current sims ", unit="sim")
     ]
     current_transcripts = [r.transcript for r in current_results]
 
-    # Score both sets, recording per-persona breakdown for the meta-evaluator.
     candidate_scores: list[float] = []
     current_scores: list[float] = []
     scores_by_persona: dict[str, dict[str, list[float]]] = {
         p.name: {"current": [], "candidate": []} for p in personas
     }
 
-    for i, t in enumerate(candidate_transcripts):
+    for i, t in enumerate(tqdm(candidate_transcripts, desc="Scoring candidate", unit="conv")):
         s = score_conversation(
             t, agent_label=agent, persona_name=personas[i].name, weights=rubric_weights
         )["weighted_total"]
         candidate_scores.append(s)
         scores_by_persona[personas[i].name]["candidate"].append(s)
 
-    for i, t in enumerate(current_transcripts):
+    for i, t in enumerate(tqdm(current_transcripts, desc="Scoring current ", unit="conv")):
         s = score_conversation(
             t, agent_label=agent, persona_name=personas[i].name, weights=rubric_weights
         )["weighted_total"]
         current_scores.append(s)
         scores_by_persona[personas[i].name]["current"].append(s)
 
-    # Statistical test
     stat_result = should_adopt(
         current_scores,
         candidate_scores,
         alpha=alpha,
         min_d=min_d,
+        min_n=min(10, n_sims),
     )
 
     # Compliance check on candidate set

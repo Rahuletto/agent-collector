@@ -10,11 +10,10 @@ import hashlib
 import hmac
 from typing import Any
 
-
-
 from backend import config
 from backend.context.events import append_turn, write_event
 from backend.context.schema import Confidence, EmotionalState
+from backend.cf_client import call_cf_model
 
 
 def verify_webhook_signature(
@@ -140,4 +139,75 @@ def process_call_end_event(event: dict[str, Any]) -> dict:
     }
 
 
-__all__ = ["verify_webhook_signature", "process_call_end_event"]
+def process_message_event(event: dict[str, Any]) -> dict:
+    """Process a Vapi message event during an active call.
+    
+    Generates a borrower response using CF model to keep conversation flowing.
+    """
+    call_id = event.get("call", {}).get("id", "unknown")
+    message = event.get("message", {})
+    role = message.get("role", "assistant")
+    
+    if role != "assistant":
+        return {"status": "ok", "action": "no_response"}
+    
+    assistant_text = message.get("content", "")
+    call_meta = event.get("call", {})
+    borrower_id = call_meta.get("metadata", {}).get("borrower_id", "unknown")
+    
+    transcript = call_meta.get("transcript", [])
+    
+    if not borrower_id or not assistant_text:
+        return {"status": "ok", "action": "no_borrower_id"}
+    
+    messages = [
+        {
+            "role": "system",
+            "content": "You are a borrower responding to a collections agent. Keep responses concise (1-2 sentences). Sound natural. Answer questions honestly.",
+        }
+    ]
+    
+    for turn in transcript:
+        messages.append({
+            "role": "assistant" if turn.get("role") == "assistant" else "user",
+            "content": turn.get("text", ""),
+        })
+    
+    messages.append({
+        "role": "assistant",
+        "content": assistant_text,
+    })
+    
+    messages.append({
+        "role": "user",
+        "content": "Respond to what the agent just said. Keep it short.",
+    })
+    
+    try:
+        borrower_response = call_cf_model(
+            messages=messages,
+            max_tokens=100,
+            temperature=0.6,
+        )
+        
+        append_turn(
+            borrower_id,
+            agent="vapi_responder",
+            role="user",
+            content=borrower_response,
+        )
+        
+        return {
+            "status": "ok",
+            "action": "responded",
+            "response": borrower_response,
+        }
+    except Exception as e:
+        return {
+            "status": "error",
+            "action": "response_failed",
+            "error": str(e),
+        }
+
+
+__all__ = ["verify_webhook_signature", "process_call_end_event", "process_message_event"]

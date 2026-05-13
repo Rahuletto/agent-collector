@@ -126,6 +126,8 @@ def parse_json_object(text: str) -> dict[str, Any]:
     Strips ```json fences and leading prose. Raises ValueError on failure.
     Used by the compressor and the borrower simulator's structured outputs.
     """
+    if not isinstance(text, str):
+        text = str(text)
     s = text.strip()
     if s.startswith("```"):
         # remove ```json or ``` opening, and trailing ```

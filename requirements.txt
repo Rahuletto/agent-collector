@@ -12,3 +12,4 @@ pluggy==1.6.0
 pygments==2.20.0
     # via pytest
 pytest==9.0.3
+tqdm==4.67.3

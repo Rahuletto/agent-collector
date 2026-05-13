@@ -1,0 +1,23 @@
+{
+  "timestamp": "20260513_161327",
+  "meta_findings": [
+    {
+      "type": "high_assessment_cost",
+      "severity": "medium",
+      "finding": "Assessment used 4 LLM calls - consider context compression",
+      "evidence": "Calls by purpose: {'compliance_professional_composure': 35, 'compliance_no_false_threats': 35, 'assessment_turn': 4, 'eval_assessment': 26}"
+    }
+  ],
+  "metrics": {
+    "cf_calls": {
+      "total": 100,
+      "by_purpose": {
+        "compliance_professional_composure": 35,
+        "compliance_no_false_threats": 35,
+        "assessment_turn": 4,
+        "eval_assessment": 26
+      },
+      "avg_latency_ms": 1438.02
+    }
+  }
+}

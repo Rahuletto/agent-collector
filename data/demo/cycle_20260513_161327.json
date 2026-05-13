@@ -1,0 +1,29 @@
+{
+  "timestamp": "20260513_161327",
+  "borrower_id": "rahul_20260513_161327",
+  "borrower": {
+    "name": "Rahul Marban",
+    "phone": "+14155552671",
+    "debt": 3750.0
+  },
+  "assessment": {
+    "turns": 4,
+    "transcript_length": 4
+  },
+  "voice_call": {
+    "error": "Vapi returned 400: {\"statusCode\":400,\"message\":\"Couldn't Start Call. Numbers Bought On Vapi Have A Daily Outbound Call Limit. Import Your Own Twilio Numbers To Scale Without Limits.\",\"error\":\"Bad Request\",\"subscriptionLimits\":{\"concurrencyBlocked\":false,\"concurrencyLimit\":10,\"remainingConcurrentCalls\":7}}"
+  },
+  "compliance": {
+    "checks_count": 0,
+    "overall_score": 0
+  },
+  "score": 1.0,
+  "learning": {
+    "decision": "reject",
+    "candidate_mean": 0.0,
+    "current_mean": 0.0,
+    "p_value": null,
+    "cohens_d": null,
+    "n_sims": 15
+  }
+}

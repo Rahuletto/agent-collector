@@ -1,0 +1,24 @@
+{
+  "timestamp": "20260513_161128",
+  "meta_findings": [
+    {
+      "type": "baseline_established",
+      "severity": "low",
+      "finding": "Assessment baseline established. Ready for prompt iteration.",
+      "evidence": "CF calls: 100 total"
+    }
+  ],
+  "metrics": {
+    "cf_calls": {
+      "total": 100,
+      "by_purpose": {
+        "compliance_professional_composure": 34,
+        "compliance_no_false_threats": 34,
+        "eval_assessment": 30,
+        "sim_assessment_borrower": 1,
+        "sim_assessment_agent": 1
+      },
+      "avg_latency_ms": 1504.12
+    }
+  }
+}
