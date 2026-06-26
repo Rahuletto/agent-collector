@@ -13,17 +13,14 @@ from __future__ import annotations
 
 import json
 
-from backend import config
 from backend.agents.base import count_tokens, assert_handoff_budget
 from backend.context.events import list_events
 from backend.context.schema import (
     HandoffPacket,
-    Confidence,
     IncomeBand,
     EmotionalState,
     EmploymentStatus,
     Stage,
-    CRITICAL_FIELDS,
     DROP_ORDER,
 )
 

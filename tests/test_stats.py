@@ -15,7 +15,6 @@ Verification scope:
 from __future__ import annotations
 
 import math
-import random
 
 import numpy as np
 import pytest

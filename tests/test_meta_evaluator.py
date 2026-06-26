@@ -13,14 +13,11 @@ Coverage:
 
 from __future__ import annotations
 
-import numpy as np
 import pytest
 
 from backend.compliance.checker import ALL_RULE_IDS
 from backend.learning.meta_evaluator import (
     DEFAULT_KAPPA_THRESHOLD,
-    DEFAULT_PERSONA_GAP,
-    DEFAULT_R_THRESHOLD,
     detect_judge_kappa,
     detect_persona_blindspot,
     detect_score_outcome_decoupling,

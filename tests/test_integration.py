@@ -3,10 +3,9 @@
 Tests the complete flow from borrower creation through assessment, compression, and final notice.
 """
 
-import pytest
 
 from backend.context.compressor import compress
-from backend.context.events import write_event, read_transcript, append_turn, seed_borrower_facts
+from backend.context.events import write_event, read_transcript, seed_borrower_facts
 from backend.context.schema import Confidence, Stage
 from backend.db.connection import get_db
 from backend.agents.assessment import run_assessment_chat

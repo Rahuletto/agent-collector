@@ -6,8 +6,7 @@ from pydantic import BaseModel, Field
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
 
-from backend.context.events import read_transcript, lookup_prior
-from backend.context.schema import HandoffPacket
+from backend.context.events import read_transcript
 from backend.db.connection import get_db
 from backend.temporal_app.client import start_collections_workflow, signal_borrower_message
 

@@ -71,6 +71,25 @@ uv run uvicorn backend.main:app --reload
 cd frontend && bun dev
 ```
 
+## Linting and type checks
+
+`ruff` and `ty` are in the dev dependency group. Install them with:
+
+```bash
+uv sync --no-install-project
+```
+
+Then, from the repo root:
+
+```bash
+make lint        # ruff check .
+make format      # ruff format .
+make typecheck   # ty check
+```
+
+The Makefile wraps those commands with `uv run --no-sync` so they run in the project
+environment without triggering the package build step.
+
 ## API
 
 - `POST /api/v1/borrowers?borrower_id=<id>` — Start a collections workflow

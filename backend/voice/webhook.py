@@ -144,7 +144,6 @@ def process_message_event(event: dict[str, Any]) -> dict:
     
     Generates a borrower response using CF model to keep conversation flowing.
     """
-    call_id = event.get("call", {}).get("id", "unknown")
     message = event.get("message", {})
     role = message.get("role", "assistant")
     
