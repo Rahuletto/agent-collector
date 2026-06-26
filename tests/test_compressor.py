@@ -6,11 +6,10 @@ Tests:
   - Critical field protection (identity, debt, flags never dropped)
 """
 
-import pytest
 
 from backend.context.compressor import compress
-from backend.context.events import write_event, list_events
-from backend.context.schema import Confidence, IncomeBand, EmotionalState
+from backend.context.events import write_event
+from backend.context.schema import Confidence
 from backend.db.connection import get_db
 
 

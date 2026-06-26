@@ -6,7 +6,6 @@ with the statistical evidence that led to the decision.
 
 from __future__ import annotations
 
-from typing import Any
 
 from backend.db.connection import get_db
 

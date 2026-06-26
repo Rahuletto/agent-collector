@@ -13,13 +13,11 @@ from __future__ import annotations
 
 from backend.agents.base import (
     agent_turn,
-    lookup_prior_tool,
     count_tokens,
     TOTAL_BUDGET,
-    HANDOFF_BUDGET,
 )
-from backend.context.events import append_turn, write_event
-from backend.context.schema import HandoffPacket, Confidence, Stage
+from backend.context.events import append_turn
+from backend.context.schema import HandoffPacket
 
 # System prompt v1 — concise but complete
 SYSTEM_PROMPT = """You are a final notice agent in a debt collections conversation.

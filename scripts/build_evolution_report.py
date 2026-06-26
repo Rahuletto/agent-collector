@@ -171,7 +171,7 @@ def _cost_block(summary: dict) -> str:
     lines = [
         f"- Total CF Workers AI calls logged: **{n}**",
         f"- Total latency across all calls: **{ms/1000:.1f}s** ({ms} ms)",
-        f"- USD spend: **$0.00** (Cloudflare Workers AI free tier; budget cap was $20)",
+        "- USD spend: **$0.00** (Cloudflare Workers AI free tier; budget cap was $20)",
         "",
         "Breakdown by (model, purpose):",
         "",

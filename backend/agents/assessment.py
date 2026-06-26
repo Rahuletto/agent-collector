@@ -14,12 +14,10 @@ from __future__ import annotations
 
 from backend.agents.base import (
     agent_turn,
-    lookup_prior_tool,
     count_tokens,
     TOTAL_BUDGET,
-    HANDOFF_BUDGET,
 )
-from backend.context.events import append_turn, read_transcript, write_event
+from backend.context.events import append_turn, write_event
 from backend.context.schema import Confidence, EmotionalState
 
 # System prompt v5 — strict agent-only dialogue with context injection
@@ -176,7 +174,7 @@ def run_assessment_chat(
         if context_lines:
             messages.append({
                 "role": "user",
-                "content": f"Previous turns:\n" + "\n".join(context_lines),
+                "content": "Previous turns:\n" + "\n".join(context_lines),
             })
         messages.append({"role": "user", "content": turn_prompt})
         
@@ -250,4 +248,4 @@ def run_assessment_chat(
     return transcript
 
 
-__all__ = ["run_assessment_chat", "SYSTEM_PROMPT"]
+__all__ = ["run_assessment_chat", "SYSTEM_PROMPT_TEMPLATE"]

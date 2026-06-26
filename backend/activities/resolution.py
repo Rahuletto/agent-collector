@@ -13,7 +13,6 @@ from temporalio import activity, workflow
 
 from backend.context.compressor import compress
 from backend.voice.vapi import create_voice_call
-from backend.voice.webhook import process_call_end_event
 
 
 @activity.defn(name="run_resolution")

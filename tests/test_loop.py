@@ -85,7 +85,7 @@ def test_run_learning_cycle_runs_sims(mock_simulator: MagicMock, mock_evaluator:
     mock_simulator.return_value = MagicMock(transcript=_make_mock_transcript())
     mock_evaluator.return_value = _make_mock_result(score=0.6)
 
-    result = run_learning_cycle(
+    run_learning_cycle(
         agent="assessment",
         candidate_prompt="Test prompt",
         n_sims=30,
